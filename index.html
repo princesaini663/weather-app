@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="sky-art" aria-hidden="true">
+      <span class="sun"></span>
+      <span class="cloud cloud-one"></span>
+      <span class="cloud cloud-two"></span>
+      <span class="rain rain-one"></span>
+      <span class="rain rain-two"></span>
+    </div>
+
+    <main class="app-shell">
+      <section class="search-panel" aria-labelledby="app-title">
+        <div class="title-block">
+          <p class="eyebrow">Live forecast</p>
+          <h1 id="app-title">Weather App</h1>
+          <p class="subtitle">Search any city and get a clean, instant forecast.</p>
+        </div>
+
+        <form class="search-form" id="search-form">
+          <label for="city-input">Search city</label>
+          <div class="search-row">
+            <input
+              id="city-input"
+              name="city"
+              type="search"
+              placeholder="Mumbai, Delhi, London..."
+              autocomplete="off"
+              required
+            />
+            <button type="submit" aria-label="Search city">
+              <span aria-hidden="true">Search</span>
+            </button>
+          </div>
+          <div class="quick-cities" aria-label="Popular cities">
+            <button type="button" data-city="Mumbai">Mumbai</button>
+            <button type="button" data-city="Delhi">Delhi</button>
+            <button type="button" data-city="Bengaluru">Bengaluru</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="status" id="status" role="status"></section>
+
+      <section class="weather-layout" id="weather-layout" hidden>
+        <article class="current-weather">
+          <div>
+            <p class="location" id="location"></p>
+            <p class="condition" id="condition"></p>
+          </div>
+          <div class="temperature-wrap">
+            <span class="weather-icon" id="weather-icon" aria-hidden="true"></span>
+            <p class="temperature"><span id="temperature"></span><sup>°C</sup></p>
+          </div>
+          <dl class="weather-stats">
+            <div>
+              <dt>Feels like</dt>
+              <dd id="feels-like"></dd>
+            </div>
+            <div>
+              <dt>Wind</dt>
+              <dd id="wind"></dd>
+            </div>
+            <div>
+              <dt>Humidity</dt>
+              <dd id="humidity"></dd>
+            </div>
+            <div>
+              <dt>Rain chance</dt>
+              <dd id="rain-chance"></dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="forecast-panel">
+          <div class="panel-heading">
+            <h2>Next hours</h2>
+            <span id="updated-at"></span>
+          </div>
+          <div class="hourly-list" id="hourly-list"></div>
+        </article>
+
+        <article class="forecast-panel wide">
+          <div class="panel-heading">
+            <h2>7 day forecast</h2>
+          </div>
+          <div class="daily-list" id="daily-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
